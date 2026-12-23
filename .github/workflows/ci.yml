@@ -1,0 +1,25 @@
+name: CI
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 25
+          cache: maven
+      - run: ./mvnw -B package
+      - name: Start the packaged application and stop it again
+        run: |
+          mkdir deploy
+          tar -xf target/*.tar -C deploy --strip-components=1
+          deploy/bin/start.sh dev
+          curl -sf --retry 30 --retry-delay 1 --retry-all-errors localhost:50001/tar-deployable/actuator/health
+          deploy/bin/shutdown.sh

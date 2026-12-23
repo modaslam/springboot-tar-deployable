@@ -8,8 +8,8 @@
 	<parent>
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
-		<version>2.2.1.RELEASE</version>
-		<relativePath /> <!-- lookup parent from repository -->
+		<version>4.2.1</version>
+		<relativePath/>
 	</parent>
 
 	<groupId>com.gitlab.modaslam</groupId>
@@ -17,10 +17,9 @@
 	<version>0.0.1-SNAPSHOT</version>
 	<name>springboot-tar-deployable</name>
 	<description>Spring Boot application with deployable tar files</description>
-	<url>https://gitlab.com/java-projects-exp/springboot-tar-deployable</url>
 
 	<properties>
-		<java.version>1.8</java.version>
+		<java.version>25</java.version>
 		<artifact.id>${project.artifactId}</artifact.id>
 		<version.number>${project.version}</version.number>
 	</properties>
@@ -28,7 +27,11 @@
 	<dependencies>
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-web</artifactId>
+			<artifactId>spring-boot-starter-webmvc</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-actuator</artifactId>
 		</dependency>
 	</dependencies>
 	<build>

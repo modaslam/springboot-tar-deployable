@@ -1,35 +1,41 @@
 server:
-   servlet:
-      context-path: /tar-deployable
-spring:
-   application:
-      name: tar-deployable
-              
----
+  servlet:
+    context-path: /tar-deployable
 
 spring:
-   profiles:
-      active: dev
-server:
-   port: 50001
-                       
----
+  application:
+    name: tar-deployable
+  profiles:
+    default: dev
 
-spring:
-   profiles: uat
-server:
-   port: 50002
-             
 ---
-
 spring:
-   profiles: sit
+  config:
+    activate:
+      on-profile: dev
 server:
-   port: 50003
-   
+  port: 50001
+
 ---
-
 spring:
-   profiles: prod
+  config:
+    activate:
+      on-profile: uat
 server:
-   port: 50004
+  port: 50002
+
+---
+spring:
+  config:
+    activate:
+      on-profile: sit
+server:
+  port: 50003
+
+---
+spring:
+  config:
+    activate:
+      on-profile: prod
+server:
+  port: 50004
